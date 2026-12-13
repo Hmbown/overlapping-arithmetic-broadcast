@@ -1,0 +1,12 @@
+9 sites, 36 edge constraints, 9 dual cuts, 3 matching cycles
+33 sites, 528 edge constraints, 35 dual cuts, 24 matching cycles
+68 sites, 2278 edge constraints, 71 dual cuts, 80 matching cycles
+Six-site example has 13 common splits. The triangle of pairs has none.
+64 unequal-probability restrictions, mean size 2, mean damaged count 1/2 <= 21/16
+Nested binary quotient triples 114975, minimum surviving rank 3 (bound 3)
+256 dyadic minor checks with dense even perturbations, 16 tight. Boundary control loses rank.
+Sharp four-site decomposition with G divisible by 8192, ranks [1, 1, 3], rho = 7/8
+m=2, 24 sites, three unit-edge tours of 16 sites each. Cost 24, hull 20.472136 per triple.
+m=4, 96 sites, three unit-edge tours of 64 sites each. Cost 96, hull 46.944272 per triple.
+m=10, 600 sites, three unit-edge tours of 400 sites each. Cost 600, hull 126.360680 per triple.
+m=32, 6144 sites, three unit-edge tours of 4096 sites each. Cost 6144, hull 417.554175 per triple.
