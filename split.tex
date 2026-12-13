@@ -1,0 +1,539 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage{tikz}
+\definecolor{ink}{HTML}{16365A}
+\definecolor{teal}{HTML}{007D78}
+\definecolor{berry}{HTML}{AB3856}
+\definecolor{ochre}{HTML}{BF621C}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdftitle={Overlapping labels across a common split},pdfauthor={Dynamicism}}
+\title{Overlapping labels across a common split}
+\author{Dynamicism research draft}
+\date{December 13, 2026}
+\begin{document}
+\raggedbottom
+\maketitle
+\begin{abstract}
+For a product of copy tensors, suppose two groups of sites each
+collectively see every label. We prove a wire-cost lower bound under
+simultaneous Frobenius and divisibility errors using cuts compatible
+with this split. No individual site has to see all the labels.
+The proof takes quotients on both sides and completes a square minor
+over a valuation ring. For three pairwise overlapping labels with empty
+total intersection, the sharp leading cost can exceed the sum of planar
+half-perimeters by an arbitrarily large factor. We also give a family
+requiring nested cuts. This is an AI-generated preprint without
+human peer review or an end-to-end formal proof.
+\end{abstract}
+
+\section{The split condition}
+All logarithms are binary. Fix $k\ge2$ sites, $h\ge1$ independent labels with
+alphabet sizes $d_i\ge1$, and receiver sets $S_i$ of size at least two.
+Group registers at the same site. The target $\dd$ has a one on the
+$D=\prod_i d_i$ consistent assignments and zeros elsewhere.
+For a nontrivial bipartition (cut) with side $A$ write
+\[
+ J_A=\{i:S_i\cap A\ne\varnothing,\ S_i\setminus A\ne\varnothing\},
+ \qquad D_A=\prod_{i\in J_A}d_i .
+\]
+Two cuts are compatible if some side of one misses some side of the
+other. Fix $L\ge1$ distinct pairwise compatible cuts $\LL$.
+The additional hypothesis for the small-denominator argument is a split
+$U\mid V$ compatible with every cut in $\LL$, with $S_i$ meeting
+both sides for every $i$. Call this a \emph{common split}.
+It need not itself be in $\LL$. The other cuts have a unique side
+strictly contained in $U$ or $V$. These sides form two laminar families,
+meaning that any two in one family are disjoint or nested.
+Indeed a pair of intersecting sides in the same group cannot cover all
+sites, so compatibility forces containment.
+
+A common receiver gives such a split by isolating that receiver.
+For singleton cuts the condition reduces to two-coloring the sites
+so every label sees both colors. With three labels on
+$\{a,b,u\},\{b,c,v\},\{c,a,w\}$ the split $abc\mid uvw$
+works although the intersection is empty.
+
+\begin{center}
+\begin{minipage}{.39\linewidth}
+\centering
+\begin{tikzpicture}[scale=1.45]
+\foreach \x/\y/\col/\lab in {0/0/teal/1,1/0/berry/2,0.5/0.8660254/ochre/3}{
+\begin{scope}[shift={(\x,\y)}]
+\draw[draw=\col,fill=\col!9,line width=.75pt] (0,0)--(1,0)--(.5,.8660254)--cycle;
+\fill[\col] (.5,.2886751) circle(2.3pt);
+\node[font=\scriptsize,text=\col] at (.5,.51) {$X_{\lab}$};
+\end{scope}}
+\foreach \x/\y in {0/0,1/0,2/0,.5/.8660254,1.5/.8660254,1/1.7320508}
+\draw[draw=ink,fill=white,thick] (\x,\y) circle(2.2pt);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.59\linewidth}
+\small
+\textbf{Nine sites, three labels.} Each label reaches its triangle's
+three vertices and centroid. Open circles form one group and filled
+circles the other. The three pairwise intersections are distinct.
+Section 5 gives the sharp price $3+\sqrt3$ per triple of bits,
+compared with the planar hull sum $9/2$.
+\end{minipage}
+\end{center}
+
+\newpage
+\section{Statement}
+Suppose $b\ge0,q\ge1$ are integers and
+\[
+ \dd=Z+G+E,\quad 2^b Z\text{ integral},\quad
+ G\text{ entrywise in }2^q\Z,\quad \norm E_F\le\epsilon\sqrt D .
+\]
+Only the sum $Z=\sum_{A\in\LL} Z_A$ must be dyadic. Each $Z_A$ can
+be complex. Set $r_A=\rank_A Z_A$ (matrix rank across the cut)
+and $\rho=\sum_A r_A/D_A$. The term for $U\mid V$, if present, is counted once.
+\begin{theorem}\label{main}
+Given a common split, for any $0<p_i\le1$,
+\[
+ \sum_{A\in\LL}\frac{r_A}{D_A}\prod_{i\in J_A}p_i^{-1}
+ \ \ge\ 1-\epsilon^2\max\{1,4^b\max_i p_i\}.
+ \tag{1}
+\]
+In particular $\rho\ge(1-\epsilon^2)4^{-b\,\max_A|J_A|}$.
+Along any sequence with fixed supports and cuts, $D\to\infty$,
+$\epsilon\to0$, and $b/q\to0$, we have $\rho\ge D^{-o(1)}$.
+If $q/\log D\to\infty$, even without a common split we eventually have $\rho\ge 2^{-40L}$.
+\end{theorem}
+
+\section{The two-sided argument}
+\paragraph{Restriction.}
+Retain each value of label $i$ independently with probability $p_i$,
+using the same subset at all its copies. Put $d'_i$ for the remaining
+sizes, $D'=\prod_i d'_i$ and $P=\prod_i p_i$. Let $B$ count retained
+consistent assignments with $|E|\ge1$ plus retained inconsistent
+entries with $E\ne0$. A bad consistent entry costs at least one unit of squared error
+and survives with probability $P$. A nonzero inconsistent error costs
+at least $4^{-b}$ since $2^b E$ is integral. Such a word uses at least
+one extra label-value pair, so survives with probability at most
+$P\max_i p_i$. Charging each entry to its own squared error gives
+\[
+ \mathbb E B\le DP\epsilon^2\max\{1,4^b\max_i p_i\}.
+\]
+We will show, for every outcome,
+\[
+ D'\le B+\sum_{A\in\LL} r_A\prod_{i\notin J_A}d'_i . \tag{2}
+\]
+This is automatic if $D'=0$. Taking expectations in (2) proves (1),
+and choosing every $p_i=4^{-b}$ gives the stated finite consequence.
+For $b=0$ the factor $1-\epsilon^2$ is sharp in general. Take $\LL=\{U\mid V\}$, keep any $N$ consistent
+entries and put $G=0$.
+Then $\rho=N/D=1-\epsilon^2$ at the actual error.
+
+\paragraph{Quotients inside a group.}
+Choose a valuation ring $\OO$ with fraction field $\C$ dominating $\Z_{(2)}$
+\cite[Lemma 10.50.2]{val}, with maximal ideal $\mathfrak m$ and
+residue field $\kappa$. Start with free coordinate lattices.
+Within $U$, process the proper cut sides from smaller to larger.
+At $A$ tensor the output lattices of its maximal processed children
+and the unchanged lattices of uncovered sites in $A$. In the complex
+space of this tensor product take the image of the restricted
+$A$-side column space of $Z_A$. Restriction cannot increase its rank, so its dimension is at most $r_A$.
+Quotient the lattice by its intersection with this space.
+The quotient is free and its reduction has kernel of dimension
+at most $r_A$. Indeed any nonzero vector of the space can be divided
+by a coordinate of least valuation. Its resulting unit pivot permits an
+integral basis change splitting off one coordinate. Induct on the
+remaining dimension, subtracting that coordinate from all other vectors.
+This uses only finitely many pivots.
+
+\newpage
+The resulting integral map $Q_U$ kills every assigned $U$-side term
+after extension to $\C$ and tensoring with the identity on $V$.
+Once killed, a term stays zero through all later maps.
+Construct $Q_V$ independently. Thus
+\[
+ \rank(Q_U Z' Q_V^{\mathsf T})\le r_0,\tag{3}
+\]
+where primes denote restriction and $r_0$ is the assigned rank at
+$U\mid V$, or zero if absent. This step has not reduced any complex
+summand modulo two.
+
+\paragraph{Loss on consistent words.}
+Let $P_U,P_V$ have as columns the two groups' consistent basis words,
+in the same order of full assignments. Both lists have $D'$ distinct
+columns because each group sees every label. Over $\kappa$ put
+$a_U=D'-\rank(\overline{Q_U P_U})$ and similarly define $a_V$.
+We claim
+\[
+ a_U\le\sum_{A\subsetneq U,\ A\in\LL}r_A
+                  \prod_{i\notin J_A}d'_i . \tag{4}
+\]
+At $A$ the labels touching $A$ are precisely $J_A$, since all also
+appear in $V$. Keep the assignments to $J_A$ that survived in every
+child. Their images before the quotient are independent over $\kappa$.
+Child lists are independent by induction and the uncovered sites use
+coordinate bases. Distinct assignments give distinct tuples of these
+vectors, even when a label is repeated across children.
+The quotient drops rank by at most $r_A$, so discard at most $r_A$
+assignments to restore independence. Each discard excludes at most
+$\prod_{i\notin J_A}d'_i$ full assignments. Combining the maximal nodes
+without another quotient proves (4). The same argument applies to $V$.
+
+\paragraph{Completing the minor.}
+On the consistent positions set $u_x=1-E_x$ if $|E_x|<1$ and
+$u_x=1$ otherwise. Each $u_x$ is dyadic in $(0,2)$, so
+$u_x^{-1}\in\OO$. Indeed writing $u_x=m/2^b$ gives
+$0<m<2^{b+1}$ and hence $v_2(m)\le b$. We have
+\[
+ Z'=P_U\operatorname{diag}(u)P_V^{\mathsf T}-G'+R,
+ \qquad \rank R\le B ,
+\]
+since $R$ is supported on the counted entries.
+
+Choose $D'-a_U$ rows of $Q_U$ independent after restriction to $P_U$
+and reduction. Append $a_U$ coordinate functionals on the original
+group to get $M_U$ with $X=M_UP_U$ invertible over $\OO$. This is
+possible because the rows of $P_U$ include all coordinate rows.
+Similarly form $M_V$ and $Y=M_VP_V$. The square matrix
+\[
+ X\operatorname{diag}(u)Y^{\mathsf T}-M_U G'M_V^{\mathsf T}
+\]
+has full rank. Multiply on the left by $\operatorname{diag}(u^{-1})X^{-1}$
+and on the right by $Y^{-\mathsf T}$. The result reduces to the
+identity since both multipliers are integral and the subtracted term has entries in $\mathfrak m$.
+Adding $M_U R M_V^{\mathsf T}$ loses at most $B$ ranks. Deleting
+the appended rows and columns loses at most $a_U+a_V$ more.
+What remains is a submatrix of (3), so
+$D'\le B+a_U+a_V+r_0$. With (4) and $D_{U}=D$, this is (2).
+
+\paragraph{A tight example on both sides.}
+Consider three binary labels $x,y,z$ with site registers
+$(xy,yz)\mid(xz,xy)$. Write their four numerical values as $a,b',c,d'$
+using $xy=2x+y$ and similarly for other pairs.
+Drop the consistent entry $(1,2,0,1)$ as $E$. Set $b=0$, $q=13$ and
+$G=2^{13}\mathbf1_{a=0}(b'-2c+d'+1)$.
+Assign the retained words with $a=0$ and the whole correction $-G$
+to the first singleton, those with $c=3$ to the third, and the other
+three words to the central split. The first two conditions are
+disjoint on consistent words. The ranks are $1,1,3$, giving
+$\rho=1/4+1/4+3/8=7/8=1-\epsilon^2$.
+
+\newpage
+\section{Large moduli and arbitrary supports}
+This part only requires pairwise compatibility. Orient cuts away from a
+fixed site, making them laminar. Set
+\[
+ t=4LD^3,\quad m=2D^3,\quad H=\lceil1+\tfrac12\log D+2L\log t\rceil .
+\]
+We show that $\rho<2^{-40L}$ and $\epsilon\le2^{-20L}$ imply
+$q\le b+2H$. Some $r_A$ is positive since $Z=0$ would force
+$|E|\ge1$ on all consistent assignments. Thus $D\ge 2^{40L}$.
+
+For each positive $r_A$, use the orthogonal projector $\Pi_A$ onto
+the complement of the span of simple tensors on $t$ copies of the
+$A$-space having at least $m$ slots in a common subspace of dimension
+at most $r_A$. Extend by identity on the other sites. Use identity for zero terms.
+By the argument in the Appendix (cf.\ \cite[Lemma 2]{single}),
+these projectors commute and $t!\Pi_A$ is an integer combination
+of slot permutations with coefficient norm at most $(t!)^2$ in $\ell_1$.
+The argument uses only the laminar inclusions and applies to unequal
+site dimensions.
+
+Across $A$ the normalized target has $D_A$ equal Schmidt coefficients.
+Each crossing label contributes a maximally entangled pair, and internal
+labels contribute fixed unit vectors. In the expansion of
+$(\dd-E)^{\otimes t}$ take a word with $j<D^3$ errors. Compress the
+$A$ side of the $n=t-j$ target slots to this Schmidt space. At least
+$m-j$ constrained slots remain in a common subspace. The squared
+fraction of norm lost to the bad span is bounded by
+\[
+ 2^t(t+1)^{D_A r_A}(r_A/D_A)^{D^3}.
+\]
+Indeed choose $m-j$ slots, then choose a column of a variable
+$D_A$ by $r_A$ matrix for each, and an arbitrary basis vector elsewhere.
+Each resulting polynomial has at most $(t+1)^{D_A r_A}$ coefficient
+vectors. Divide the span dimension by $D_A^n$ using equal Schmidt
+coefficients. The Appendix justifies this compression even for entangled error slots. Since $D_A r_A\le D^2$ and
+$\log(t+1)\le D$, the middle factor is at most $2^{t/4}$ and the
+last factor at most $2^{-10t}$. For $j\ge D^3$ the norm relative
+to $D^{t/2}$ is at most $\epsilon^{D^3}\le2^{-5t}$.
+Summing over at most $2^t$ words costs at most $2^{-3t}D^{t/2}$
+per cut. Telescoping the contractions costs less than
+$(1-\epsilon)^tD^{t/2}$, so the product survives.
+
+Some coordinate $F(X)$ of $(t!)^L\prod_A \Pi_A X^{\otimes t}$ is
+therefore nonzero at $\dd-E$, with integer coefficients of total
+absolute value at most $(t!)^{2L}$. In $F(Z+zX)$ each word with fewer
+than $t/2$ slots from $X$ has at least $m$ copies of one $Z_A$.
+Its projector kills the word. This persists on scaling $Z$ by $2^b$.
+Expanding around $2^b Z$ in the integral direction $G/2^q$ gives
+\[
+ 2^{(b+q)t/2}\le |F(2^b(\dd-E))|
+ \le (t!)^{2L}(2^{b+1}\sqrt D)^t\le 2^{(b+H)t}.
+\]
+Thus $q\le b+2H$. Whenever $\rho<2^{-40L}$ along the sequence, this
+forces $q=O_L(\log D)$ and $b=o(\log D)$ there. This excludes such
+indices eventually in the large-modulus case. With a common split,
+(1) gives $\rho\ge D^{-o(1)}$ on those indices too, proving Theorem~1.
+
+\paragraph{A uniform estimate.}
+In fact for a common split the argument gives a rate with a fixed
+small noise allowance. Let $J=\max_A|J_A|$, $\eta=b/q\le1/2$ and
+$\epsilon\le 2^{-20L}$. If $\rho<2^{-40L}$, then
+$q\le2H/(1-\eta)$ and $b\le 4\eta H$. In all cases
+\[
+ \rho\ge\min\{2^{-40L},(1-\epsilon^2)2^{-8J\eta H}\}.
+\]
+The constants depend strongly on the number of cuts. The estimate
+is intended for a fixed system of sites and labels.
+
+\newpage
+\section{Costs and examples}
+A network is a product of pairwise copy tensors (wires), followed by
+local complex linear maps. A dimension-$a$ wire on pair $e$ costs
+$\ell_e\log a$ for fixed metric lengths $\ell_e$.
+Choose fixed positive cut weights $y_A$ on $\LL$ with
+$\sum_{A:e\text{ crosses }A}y_A\le\ell_e$. Put
+\[
+ Y=\sum_A y_A,\qquad C=\sum_A y_A\log D_A.
+\]
+If $Z$ is a sum of $s\ge1$ networks of costs $c_j$, some cut per
+network has crossing log dimension $u_j(A)$ with
+$u_j(A)-\log D_A\le(c_j-C)/Y$, by weighted averaging.
+Assign the network to that cut. Expansion in the crossing indices
+bounds its rank by $2^{u_j(A)}$. Grouping by assigned cut gives
+\[
+ \rho\le\sum_j2^{(c_j-C)/Y}.
+\]
+In either regime of Theorem~1, $\log s=o(\log D)$ therefore implies
+$\max_j c_j\ge C-o(\log D)$.
+This works for every stated certificate. We make no assumption that
+the optimum over all cut weights has compatible support.
+
+For instance, when $b=0$ and there is a common split, (1) directly
+gives the finite bound
+\[
+ \max_j c_j\ge C-Y\log\bigl(s/(1-\epsilon^2)\bigr)
+ \qquad (0\le\epsilon<1).
+\]
+
+\paragraph{A useful relaxation.}
+One may omit labels with total bit count $o(\log D)$ when looking for
+a common split. Fix those labels consistently at every occurrence.
+Averaging over their assignments yields a restriction whose relative
+error is at most $\epsilon$, since the restricted tensors occupy
+disjoint coordinates. No rank increases and no $D_A$ decreases by
+more than a factor $D^{o(1)}$. Theorem~1 on the remaining labels
+therefore gives the same asymptotic conclusion.
+
+In all examples below, fix the sites and supports and take the error
+limits of Theorem~1 with $\log s=o(\log D)$. Prices refer to $\max_j c_j$.
+\paragraph{Three pairwise intersections.}
+Divide an equilateral triangle of side two into four unit triangles.
+Use its three vertices, three side midpoints and the centroids of the
+outer triangles. Each outer triangle receives one independent $n$-bit
+label at its three vertices and its centroid. Each pair of labels
+intersects in a different midpoint. Split the six grid sites from
+the three centroids. Give grid singleton cuts weight $1/2$ and
+centroid singletons $1/\sqrt3-1/2$. Distinct grid sites have distance
+at least one, centroids are one apart and each centroid is at least
+$1/\sqrt3$ from any grid site. Thus the weights are feasible.
+The price is
+\[
+ C=3(1+1/\sqrt3)n=(3+\sqrt3)n
+ \quad\text{versus the planar hull sum}\quad \tfrac92 n .
+\]
+For each label insert its centroid on one side of its triangle tour.
+Half the resulting length matches the lower bound. Indeed a cycle of
+binary wires has edge connectivity two. The asymptotic SLOCC rate
+of Vrana and Christandl \cite[Theorem 1]{vc} yields $2N-o(N)$ common
+bits from $N$ copies. Using slightly more than $n/2$ copies and
+restricting the alphabet gives the matching leading cost. The Appendix explains the hull comparison.
+
+\newpage
+\section{An unbounded ratio with three labels}
+Take an even integer $m\ge2$. Use the $2m$ by $3m$ grid of integer
+sites, starting at zero. Divide it into three disjoint blocks
+\[
+ A=[0,m)\times[0,2m),\qquad B=[m,2m)\times[0,2m),\qquad
+ C=[0,2m)\times[2m,3m)
+\]
+intersected with $\Z^2$. Label 1 reaches $A\cup B$, label 2 reaches
+$A\cup C$, label 3 reaches $B\cup C$. Each site sees exactly two
+labels. Each pair intersects in $2m^2$ sites.
+
+\begin{center}
+\begin{tikzpicture}[scale=.41]
+\foreach \k/\name/\first/\second in {0/1/A/B,1/2/A/C,2/3/B/C}{
+\begin{scope}[shift={(\k*11,0)}]
+\foreach \id/\x/\y/\w/\h/\col in {A/0/0/4/8/teal,B/4/0/4/8/berry,C/0/8/8/4/ochre}{
+\def\shade{5}
+\ifx\id\first\def\shade{22}\fi
+\ifx\id\second\def\shade{22}\fi
+\draw[draw=\col,fill=\col!\shade] (\x,\y) rectangle ++(\w,\h);
+\foreach \i in {1,...,\w}\foreach \j in {1,...,\h}{
+\pgfmathtruncatemacro{\parity}{mod(\i+\j,2)}
+\ifnum\shade=22
+\ifnum\parity=0
+\fill[\col] (\x+\i-.5,\y+\j-.5) circle(1.35pt);
+\else
+\draw[\col,fill=white] (\x+\i-.5,\y+\j-.5) circle(1.35pt);
+\fi
+\else
+\fill[black!18] (\x+\i-.5,\y+\j-.5) circle(.75pt);
+\fi}
+\node[fill=white,inner sep=1.5pt,font=\small,text=\col] at (\x+\w/2,\y+\h/2) {$\id$};}
+\node[below,font=\small] at (4,-.3) {$X_{\name}$ on $\first\cup\second$};
+\end{scope}}
+\end{tikzpicture}
+
+\small At $m=4$ each panel highlights the sites receiving one label.
+Open and filled dots give a common checkerboard split.
+\end{center}
+
+\begin{corollary}
+Fix $m$ and take $n\to\infty$ bits per label. Under the errors of Theorem~1
+and $\log s=o(n)$, some network costs at least $6m^2n-o(n)$.
+One exact network attains this leading cost. The sum of the planar
+half-perimeters per triple of bits is $(11+\sqrt5)m-6$.
+\end{corollary}
+\begin{proof}
+Use singleton weights $1/2$. Distinct grid sites are at least one
+apart, and each of the three supports has $4m^2$ sites of both
+parities combined. This gives the lower bound by Section 5.
+
+Each support is a connected union of disjoint $2$ by $2$ blocks of
+sites. Start with the four-cycle in every block. Along a spanning tree
+of adjacent blocks, splice cycles by removing the two facing edges
+and inserting the two unit edges across the join. Each join uses a
+distinct side of each block, so its required edges remain available.
+Every step merges two cycles, producing a Hamiltonian cycle of unit
+edges. Half its length is $2m^2$ per label, achievable as in Section 5.
+
+The first hull is a square of side $2m-1$. Each other hull has sides
+$m-1,\sqrt5m,m-1,2m-1,3m-1$ up to order. Summing half their
+perimeters gives the formula.
+\end{proof}
+For $m=10$ the coefficients are $600$ and about $126.36$.
+The ratio tends to infinity across fixed grids. This takes the
+large-alphabet limit first and gives no uniform error rate as $m$ grows.
+
+\newpage
+\section{When nesting matters}
+
+Fix $m\ge3$ columns of unit squares, each with $h\ge3$ squares stacked
+edge to edge. Adjacent columns have a horizontal gap $w>1$.
+A square in column $j$ and row $i$ has lower left corner
+$(j(1+w),i)$, starting at zero. Use all corners and centers,
+identifying coincident sites. One independent label of $n_i\ge1$ bits
+per row reaches every corner and center of that row.
+Neighbors share $2m$ corners. There is no common site.
+
+Use singleton weights $1/2$ on corners and $(\sqrt2-1)/2$ on centers.
+Put weight $w-1$ on each of the $m-1$ column prefix cuts.
+They are compatible and any prefix gives a common split.
+Within a column, feasibility follows from the grid distances.
+Between columns $a\ge1$ steps apart, the load is at most $1+a(w-1)$
+and the horizontal distance is at least $a(1+w)-1$.
+Each label crosses all prefixes. As $\sum_i n_i\to\infty$ the sharp leading maximum cost is
+\[
+ C=\left[m\,\frac{3+\sqrt2}{2}+(m-1)(w-1)\right]\sum_i n_i.
+\]
+For each row follow its bounding rectangle via all $4m$ corners,
+inserting each center on the bottom edge of its own square.
+The half-length is $m+(m-1)w+1+m(\sqrt2-1)/2$, exactly the
+displayed coefficient. The last summand is the gain over the
+half-perimeter. Singleton weights alone can contribute at most
+$m(3+\sqrt2)/2$ per bit, by summing the separate square tour
+inequalities. In fact no disjoint orientation of the positive cut sides can attain
+equality when the $n_i$ are equal. Every edge of every displayed
+optimal tour must be tight by equality of primal and dual costs.
+For disjoint sides let $z_v$ be the weight of the side containing $v$,
+or zero if uncovered. On any tight tour edge the endpoints cannot
+belong to the same side, so its length equals $z_u+z_v$.
+Inserting each center on the top edge instead gives another optimal
+tour. Thus all four spokes and both horizontal edges of each square
+are tight, forcing all corner weights to be $1/2$. This gives load
+one on a gap edge of length $w>1$, a contradiction.
+
+\paragraph{Two distinct limitations.}
+For labels on the three edges of a triangle the singleton cuts
+have no common split, since that would two-color an odd cycle.
+The planar result already prices those edges. Also, even a common receiver does not ensure
+that compatible cuts achieve the unrestricted optimum. On a cyclic
+unit square $a,b,c,d$ take two one-bit supports $abc,abd$.
+For any packing let $\delta$ be its sum of weighted cut distances.
+Each triangle contributes half its $\delta$-perimeter.
+For compatible cuts,
+$\delta_{ac}+\delta_{bd}\le
+\max(\delta_{ab}+\delta_{cd},\delta_{ad}+\delta_{bc})\le2$,
+since at most one two-versus-two split is present.
+The total is at most three, attained by singleton weights $1/2$.
+The two crossing splits $ab\mid cd,ad\mid bc$ with weights
+$\sqrt2-1$ each and singleton weights $(2-\sqrt2)/2$ realize all
+six distances, giving $2+\sqrt2$. This example rules out unrestricted
+uncrossing. It does not show that the actual cost drops.
+
+\newpage
+\section*{Appendix. Details of the bounds}
+\paragraph{Slot projectors in Section 4.}
+The bad span on $V_A^{\otimes t}$, with $V_A$ the full space on side $A$,
+is invariant under permutations and under $M^{\otimes t}$ for every endomorphism $M$.
+The same holds for its orthogonal complement by taking adjoints.
+Schur--Weyl duality puts $\Pi_A$ in the image of the permutation algebra.
+It is central there, so it sums the projectors of certain irreducible types.
+Writing $\chi^\lambda$ for their characters and $f^\lambda$ for their degrees gives
+\[
+ t!\Pi_A=\sum_{\pi\in S_t}\left(\sum_{\lambda\ {\rm selected}}
+ f^\lambda\chi^\lambda(\pi^{-1})\right)\pi_A .
+\]
+Symmetric group characters are integers and bounded in absolute value by
+their degrees. Since $\sum_\lambda(f^\lambda)^2=t!$, the coefficient
+norm is at most $(t!)^2$. For $A\subset B$, a permutation on $B$ conjugates
+$\pi_A$ by relabeling the slots. Its coefficient is a class function,
+so $\Pi_A$ commutes with each such permutation and hence with $\Pi_B$.
+Disjoint sides commute directly.
+
+\paragraph{Compression.}
+For a nonzero word normalized to unit length, let $S$ be the tensor
+product of the $n$ target Schmidt spaces on side $A$. Its reduced state
+is $(P_S/D_A^n)\otimes\tau$, where $\tau$ is the reduced state on the
+error slots and $P$ denotes orthogonal projection. Compressing the bad
+span to $S$ on the target slots puts it inside $W\otimes V_A^{\otimes j}$,
+where $W\subseteq S$ is the span counted in Section~4. Indeed the same
+one-slot projection acts on each constrained target slot.
+The squared loss is at most $\dim W/D_A^n$: for any vector in the
+compressed space the norm of its projection onto the bad span is at most
+the norm of its projection onto the compressed bad span, by duality
+against unit vectors. Tracing against the reduced state gives the claim.
+
+\paragraph{Scope of the examples.}
+In Section~3 the rank-one term absorbs the large correction even though
+setting $G=0$ gives the same ranks. This tests sharpness only for $b=0$.
+In the planar comparisons each label contributes half the perimeter of
+its convex hull per bit. For $n$ copies of a fixed product, with the
+errors of Theorem~1 and $\log s=o(n)$, \cite[Corollary 1.2]{atg} gives
+this summed lower bound up to $o(n)$. One label on a $2m$ by $2m$ grid
+already gives $2m^2$ by singleton cuts against $4m-2$.
+Section~6 retains an unbounded ratio without any common receiver.
+
+\small
+\paragraph{Verification.}
+The Lean file \href{https://github.com/Hmbown/overlapping-arithmetic-broadcast/blob/e5fd5b7b719a2ee0c4bbc7b37124bc0c96cb0473/lean-extension/Bridge.lean}{\texttt{Bridge.lean}} proves the rectangular
+matrix inequality of Section~3, assuming the completed maps and
+integral reciprocals. The quotient construction, random restriction
+and asymptotic argument for several labels remain paper proofs.
+\begin{thebibliography}{9}\setlength{\itemsep}{0pt}
+\bibitem{val} Stacks Project. \href{https://stacks.math.columbia.edu/tag/00IA}{Valuation rings}, Lemma 10.50.2.
+\bibitem{single} Dynamicism. \href{https://github.com/Hmbown/arithmetic-broadcast/blob/2827ae8363c9b0d0a9f39ac617aa348de18ca548/laminar.pdf}{The cost of one shared label under two simultaneous errors}. December 13, 2026.
+\bibitem{vc} P. Vrana and M. Christandl. \href{https://arxiv.org/abs/1603.03964}{Entanglement distillation from Greenberger--Horne--Zeilinger shares}. Theorem 1.
+\bibitem{atg} OpenAI. \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{Arithmetic tensor geometry}. December 11, 2026 edition.
+\end{thebibliography}
+\end{document}
