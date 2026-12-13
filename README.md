@@ -1,24 +1,56 @@
-# Overlapping labels across a common split
+# How much does it cost to share overlapping labels?
 
-December 13, 2026 · [Paper](split.pdf) · [Source](split.tex) · [Finite checks](check_split.py) · [Lean](lean-extension/Bridge.lean) · [Check output](split-checks.txt)
+[Read the eight-page paper](split.pdf) · [See the grid example](split.pdf#page=6) · [LaTeX](split.tex) · [Lean](lean-extension/Bridge.lean) · [Checks](split-checks.txt)
 
-**AI-generated working preprint · No human peer review**
+*Overlapping labels across a common split* · AI-generated working preprint · December 13, 2026 · No human peer review
 
-This is a follow-up to the [one-label preprint](https://github.com/Hmbown/arithmetic-broadcast/tree/2827ae8363c9b0d0a9f39ac617aa348de18ca548). The multi-label theorem is a written proof with a formalized matrix step. The paper makes no claim of priority.
+Imagine 600 sites on a grid. There are three independent strings of bits, called **1**, **2** and **3**. Each site needs exactly two strings. Everyone who gets string 1 must agree on its value, and likewise for strings 2 and 3.
 
-## Result
+| Sites | What they receive |
+|---|---|
+| 200 in block A (lower left) | 1 and 2 |
+| 200 in block B (lower right) | 1 and 3 |
+| 200 in block C (top strip) | 2 and 3 |
 
-Two groups of receivers can each know all the labels collectively, even when no receiver knows all of them. If this split is compatible with a family of pairwise compatible cuts, its wire lower bound survives both errors across the full precision range. A cut is compatible with the split if it equals the split or has a side contained in one of the two groups.
+No site sees all three. Can the overlap let us build the three patterns together more cheaply than building them separately?
 
-For fixed supports, let $D$ count the joint assignments. The approximation has a dyadic denominator dividing $2^b$, a possibly unbounded error divisible by $2^q$, and a Frobenius error at most $\epsilon\sqrt D$. The asymptotic statement takes $D\to\infty$, $\epsilon\to0$ and $b/q\to0$. For $D^{o(1)}$ networks in the sum, some network costs at least the cut certificate value minus $o(\log D)$.
+**On this grid, no.** For three strings of length $n$, building the patterns separately costs about $600n$. Even if we add together many different wiring diagrams and allow two kinds of error, at least one diagram must cost $600n$ to leading order. The earlier geometric lower bound guarantees only about $126.36n$. The difference shows how much cost the perimeter calculation misses.
 
-The proof thins each alphabet and removes the low-rank contributions inside each group. It completes a square matrix on the surviving assignments using extra rows on each side. The integral reciprocals of the good diagonal coefficients allow the divisible perturbation to be removed modulo the maximal ideal. This avoids reducing the individual complex summands. For $b=0$ the sharp rank bound is $\sum_A r_A/D_A\ge1-\epsilon^2$. The script attains $7/8$ with three nonzero terms, both errors, and no common receiver.
+## What does a wire mean here?
 
-## Examples to read first
+This is a question about **tensor complexity**. Think of a huge table with one entry for every possible choice of values at the sites. The entry is 1 if all copies of each string agree, and 0 otherwise. We want to build this table from smaller tables that enforce agreement between pairs of sites.
 
-- **Three labels and nine sites, pages 1 and 5.** Each pair shares a different site. The sharp price is $3+\sqrt3$ per triple of bits. The sum of half-perimeters gives $9/2$.
-- **Three labels and an unbounded ratio, page 6.** Each site knows exactly two labels. For even $m$, the $2m$ by $3m$ grid costs $6m^2$ per triple against a hull sum of $(11+\sqrt5)m-6$. Fix the grid before taking the large-alphabet limit. The script constructs the matching Hamiltonian cycles and computes the hulls from the points.
-- **Any fixed number of rows, page 7.** For equal bit counts, each label overlaps with neighboring labels. No optimal packing can orient all its positive cut sides disjointly.
+A wire carrying one bit of such agreement costs the distance between its endpoints. A site can mix its local entries by a linear map. We can also add the outputs of several networks, so unwanted entries can cancel. The price we study is the cost of the **most expensive network in the sum**. This model measures the resources needed to build a tensor. It makes no prediction about elapsed time on a computer network.
+
+## Which earlier question does this answer?
+
+[OpenAI’s *Arithmetic tensor geometry*, Corollary 1.2](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L275-L299) already treats products of shared labels. In the plane its bound counts half the perimeter around each label’s receivers. Adding hundreds of receivers **inside** those outlines can leave the bound unchanged. How much additional cost can we prove when the wiring must still reach those receivers?
+
+Our [one-label paper](https://github.com/Hmbown/arithmetic-broadcast) answered that question when everyone shares one string. Every cut separating the sites in two then separates copies of the same string. With overlapping labels, a cut can separate copies of 1 and 2 while leaving 3 entirely on one side. The old proof cannot charge all three strings to that cut.
+
+**The extension counts exactly which labels cross each cut.** It works across the full precision range when there is a *common split*. Color the grid like a chessboard. The black sites collectively have all three strings, and so do the white sites. Each group can identify a complete assignment even though no individual receiver can. The proof uses this fact to compare the two groups.
+
+## Where 600 comes from
+
+In the [20 by 30 grid](split.pdf#page=6) each of the 600 sites needs two bits per triple, and its nearest neighbor is one unit away. Counting one cut around each site with weight one half gives $600\times 2/2=600$. The difficult step is showing that this count survives cancellation across networks. For the matching upper bound, each label’s 400 receivers admit a unit-edge cycle. [Vrana and Christandl’s conversion theorem](https://arxiv.org/pdf/1603.03964#page=3) gives a leading cost of 200 per label.
+
+The gap grows as we compare larger grids. We first fix each grid and let the string length grow. [The geometry paper](https://github.com/Hmbown/geometric-broadcast-costs) explains why a gap already occurs with one label. Here it persists with three different groups of receivers and no common recipient.
+
+## How far does the theorem go?
+
+- **Allowed errors.** One error has small total squared magnitude relative to the target. The other can be huge, but each entry must be divisible by a specified power of two. The theorem allows both at once.
+- **Cuts.** The cuts used to count cost must be compatible with one another and with the common split. Two cuts are compatible if some side of one misses some side of the other. [Section 7](split.pdf#page=7) shows why dropping this condition is difficult.
+- **Other examples.** [Nine sites](split.pdf#page=5) cost $3+\sqrt{3}$ per triple, compared with a perimeter bound of $9/2$. [The row example](split.pdf#page=7) shows why optimal counting can require nested cuts.
+
+### Precise statement
+
+Fix the sites and receiver sets. Write $D$ for the number of joint assignments, $D_A$ for the number of assignments of the labels crossing cut $A$, and $y_A$ for its weight. Weights are feasible when their sum over cuts separating any pair of sites is at most that pair’s distance. For $D^{o(1)}$ networks, the leading lower bound on the largest cost is
+
+$
+\max_j c_j \ge \sum_A y_A \log_2 D_A - o(\log D).
+$
+
+The sum of outputs has denominator dividing $2^b$. The divisible error lies in $2^q\mathbb Z$ entrywise, and the Frobenius error is at most $\epsilon\sqrt D$. Take $D\to\infty$, $\epsilon\to0$ and $b/q\to0$. If $q/\log D\to\infty$, the common split can be omitted while the cuts remain pairwise compatible. [Theorem 1](split.pdf#page=2) gives the underlying rank inequality.
 
 ## Review and scope
 
