@@ -46,9 +46,9 @@ The gap grows as we compare larger grids. We first fix each grid and let the str
 
 Fix the sites and receiver sets. Write $D$ for the number of joint assignments, $D_A$ for the number of assignments of the labels crossing cut $A$, and $y_A$ for its weight. Weights are feasible when their sum over cuts separating any pair of sites is at most that pair’s distance. For $D^{o(1)}$ networks, the leading lower bound on the largest cost is
 
-$
+$$
 \max_j c_j \ge \sum_A y_A \log_2 D_A - o(\log D).
-$
+$$
 
 The sum of outputs has denominator dividing $2^b$. The divisible error lies in $2^q\mathbb Z$ entrywise, and the Frobenius error is at most $\epsilon\sqrt D$. Take $D\to\infty$, $\epsilon\to0$ and $b/q\to0$. If $q/\log D\to\infty$, the common split can be omitted while the cuts remain pairwise compatible. [Theorem 1](split.pdf#page=2) gives the underlying rank inequality.
 
